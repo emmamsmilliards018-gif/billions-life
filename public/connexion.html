@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Billions Life — Connexion</title>
+
+<style>
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+body{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ color:white;
+ font-family:system-ui,sans-serif;
+ background:
+ radial-gradient(circle at 20% 20%,#7c4dff33,transparent 30%),
+ radial-gradient(circle at 80% 80%,#ff2fa333,transparent 30%),
+ #030306;
+}
+
+.card{
+ width:min(420px,100%);
+ padding:30px;
+ border-radius:28px;
+ border:1px solid #ffffff18;
+ background:#0c0c12dd;
+ backdrop-filter:blur(25px);
+ box-shadow:0 30px 100px #000;
+}
+
+.logo{
+ width:65px;
+ height:65px;
+ margin:auto;
+ display:grid;
+ place-items:center;
+ border-radius:20px;
+ background:linear-gradient(135deg,#ffd43b,#ff2fa3,#7c4dff,#00e5ff);
+}
+
+.logo div{
+ width:57px;
+ height:57px;
+ display:grid;
+ place-items:center;
+ border-radius:17px;
+ background:#07070b;
+ font-size:28px;
+ font-weight:1000;
+}
+
+h1{
+ margin-top:20px;
+ text-align:center;
+ font-size:27px;
+}
+
+h1 span{
+ background:linear-gradient(90deg,#ffd43b,#ff2fa3,#7c4dff,#00e5ff);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+p{
+ margin-top:8px;
+ text-align:center;
+ color:#858592;
+ font-size:11px;
+}
+
+label{
+ display:block;
+ margin-top:22px;
+ margin-bottom:7px;
+ color:#aaa;
+ font-size:10px;
+ font-weight:800;
+}
+
+input{
+ width:100%;
+ height:50px;
+ padding:0 15px;
+ border-radius:14px;
+ border:1px solid #ffffff14;
+ outline:none;
+ color:white;
+ background:#ffffff08;
+}
+
+button{
+ width:100%;
+ height:51px;
+ margin-top:24px;
+ border:0;
+ border-radius:15px;
+ color:#08080a;
+ background:linear-gradient(
+ 90deg,
+ #ffd43b,
+ #ff7b22,
+ #ff2fa3,
+ #7c4dff,
+ #00e5ff
+ );
+ font-weight:900;
+ cursor:pointer;
+}
+
+#message{
+ min-height:20px;
+ margin-top:14px;
+ text-align:center;
+ font-size:11px;
+}
+
+.back{
+ margin-top:18px;
+ text-align:center;
+ color:#777;
+ font-size:10px;
+ cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="logo">
+<div>B</div>
+</div>
+
+<h1>
+BILLIONS <span>LIFE</span>
+</h1>
+
+<p>
+Connecte-toi à ton univers numérique.
+</p>
+
+<label>IDENTIFIANT</label>
+
+<input
+ id="userId"
+ placeholder="Ex : emma001"
+ autocomplete="username"
+>
+
+<label>CODE D'ACCÈS</label>
+
+<input
+ id="password"
+ type="password"
+ placeholder="Ton code"
+>
+
+<button onclick="login()">
+ENTRER DANS BILLIONS LIFE
+</button>
+
+<div id="message"></div>
+
+<div
+ class="back"
+ onclick="location.href='index.html'">
+← Retour à l'accueil
+</div>
+
+</div>
+
+<script>
+
+async function login(){
+
+ const userId =
+ document.getElementById("userId").value.trim();
+
+ const message =
+ document.getElementById("message");
+
+ if(!userId){
+
+  message.style.color="#ff5068";
+  message.textContent=
+  "Entre ton identifiant.";
+
+  return;
+ }
+
+ message.style.color="#aaa";
+ message.textContent=
+ "Connexion au serveur...";
+
+ try{
+
+  const url =
+  "http://localhost:3000/api/users/"
+  + encodeURIComponent(userId);
+
+  const response =
+  await fetch(url,{
+   method:"GET",
+   mode:"cors"
+  });
+
+  if(!response.ok){
+
+   throw new Error(
+    "Utilisateur introuvable"
+   );
+
+  }
+
+  const data =
+  await response.json();
+
+  if(data.success){
+
+   localStorage.setItem(
+    "billions_user",
+    JSON.stringify(data.user)
+   );
+
+   message.style.color="#00e887";
+   message.textContent=
+   "Connexion réussie ✓";
+
+   setTimeout(function(){
+
+    location.href="index.html";
+
+   },700);
+
+  }else{
+
+   throw new Error(
+    data.message || "Connexion impossible"
+   );
+
+  }
+
+ }catch(error){
+
+  console.error(error);
+
+  message.style.color="#ff5068";
+
+  message.textContent=
+  "Erreur : " + error.message;
+
+ }
+
+}
+
+</script>
+
+</body>
+</html>

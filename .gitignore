@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+billions-life-data.json
+billions-life-data.backup.json
+billions-life-data.v1.json
+
+*.backup
+*.sauvegarde
+*.save
+*.save.1
+
+index.js.v1
+index.jsnano
+public.v1/

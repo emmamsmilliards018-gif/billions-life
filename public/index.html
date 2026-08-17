@@ -1,0 +1,3238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#030306">
+<title>Billions Life — V1</title>
+
+<style>
+/* =========================================================
+   BILLIONS LIFE V1
+   Premium Social Universe
+   ========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#030306;
+    --surface:rgba(14,14,21,.72);
+    --surface2:rgba(22,22,31,.78);
+    --white:#fff;
+    --muted:#858593;
+
+    --gold:#ffd43b;
+    --pink:#ff2fa3;
+    --purple:#7c4dff;
+    --blue:#248bff;
+    --cyan:#00e5ff;
+    --green:#00e887;
+    --red:#ff405d;
+    --orange:#ff7b22;
+
+    --border:rgba(255,255,255,.09);
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    color:white;
+    background:#030306;
+    font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+/* =========================================================
+   BACKGROUND UNIVERSE
+   ========================================================= */
+
+#universe{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:-10;
+    background:
+        radial-gradient(
+            circle at 50% -10%,
+            rgba(124,77,255,.15),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 100% 40%,
+            rgba(0,229,255,.07),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 0% 80%,
+            rgba(255,47,163,.07),
+            transparent 28%
+        ),
+        #030306;
+}
+
+/* rainbow auroras */
+
+.aurora{
+    position:absolute;
+    width:700px;
+    height:350px;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:.14;
+    mix-blend-mode:screen;
+    animation:auroraMove 16s ease-in-out infinite alternate;
+}
+
+.aurora.a1{
+    left:-300px;
+    top:5%;
+    background:
+        linear-gradient(
+            90deg,
+            var(--pink),
+            var(--purple),
+            var(--blue)
+        );
+}
+
+.aurora.a2{
+    right:-300px;
+    top:25%;
+    background:
+        linear-gradient(
+            90deg,
+            var(--cyan),
+            var(--blue),
+            var(--purple)
+        );
+    animation-delay:3s;
+}
+
+.aurora.a3{
+    left:20%;
+    bottom:-250px;
+    background:
+        linear-gradient(
+            90deg,
+            var(--green),
+            var(--cyan),
+            var(--blue),
+            var(--pink)
+        );
+    animation-delay:7s;
+}
+
+@keyframes auroraMove{
+    0%{
+        transform:translate(-30px,30px) rotate(-5deg) scale(.9);
+    }
+    50%{
+        transform:translate(100px,-50px) rotate(12deg) scale(1.15);
+    }
+    100%{
+        transform:translate(-80px,70px) rotate(-8deg) scale(1);
+    }
+}
+
+/* colored energy orbs */
+
+.orb{
+    position:absolute;
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    filter:blur(65px);
+    opacity:.13;
+    animation:orbFloat 12s ease-in-out infinite;
+}
+
+.o1{
+    background:var(--gold);
+    left:20%;
+    top:15%;
+}
+
+.o2{
+    background:var(--pink);
+    right:18%;
+    top:55%;
+    animation-delay:2s;
+}
+
+.o3{
+    background:var(--cyan);
+    left:45%;
+    bottom:10%;
+    animation-delay:4s;
+}
+
+.o4{
+    background:var(--green);
+    right:5%;
+    top:10%;
+    animation-delay:6s;
+}
+
+@keyframes orbFloat{
+    0%,100%{
+        transform:translate(0,0) scale(1);
+    }
+    50%{
+        transform:translate(60px,-80px) scale(1.35);
+    }
+}
+
+/* smoke */
+
+.smoke{
+    position:absolute;
+    width:420px;
+    height:220px;
+    border-radius:50%;
+    filter:blur(70px);
+    opacity:.075;
+    animation:smoke 20s linear infinite;
+}
+
+.smoke.s1{
+    background:
+        radial-gradient(
+            ellipse,
+            var(--purple),
+            var(--pink),
+            transparent 70%
+        );
+    left:5%;
+    bottom:-80px;
+}
+
+.smoke.s2{
+    background:
+        radial-gradient(
+            ellipse,
+            var(--cyan),
+            var(--blue),
+            transparent 70%
+        );
+    right:0;
+    bottom:-80px;
+    animation-delay:7s;
+}
+
+.smoke.s3{
+    background:
+        radial-gradient(
+            ellipse,
+            var(--gold),
+            var(--orange),
+            transparent 70%
+        );
+    left:35%;
+    top:35%;
+    animation-delay:12s;
+}
+
+@keyframes smoke{
+    0%{
+        transform:translate(-80px,80px) rotate(0deg) scale(.7);
+    }
+    30%{
+        transform:translate(100px,-50px) rotate(25deg) scale(1.2);
+    }
+    60%{
+        transform:translate(-30px,-120px) rotate(-15deg) scale(1.4);
+    }
+    100%{
+        transform:translate(150px,-220px) rotate(30deg) scale(.8);
+    }
+}
+
+/* stars */
+
+.stars{
+    position:absolute;
+    inset:0;
+    background-image:
+        radial-gradient(circle,rgba(255,255,255,.55) 1px,transparent 1.5px),
+        radial-gradient(circle,rgba(0,229,255,.35) 1px,transparent 1.5px);
+    background-size:95px 95px,145px 145px;
+    opacity:.08;
+    animation:starsMove 35s linear infinite;
+}
+
+@keyframes starsMove{
+    to{
+        background-position:500px 500px,-300px 350px;
+    }
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.header{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    height:74px;
+    z-index:1000;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 30px;
+
+    background:rgba(3,3,6,.68);
+    border-bottom:1px solid rgba(255,255,255,.07);
+
+    backdrop-filter:blur(25px) saturate(150%);
+    -webkit-backdrop-filter:blur(25px) saturate(150%);
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    cursor:pointer;
+}
+
+.brandLogo{
+    width:42px;
+    height:42px;
+    position:relative;
+    border-radius:13px;
+
+    display:grid;
+    place-items:center;
+
+    background:
+        conic-gradient(
+            from 180deg,
+            var(--gold),
+            var(--orange),
+            var(--pink),
+            var(--purple),
+            var(--blue),
+            var(--cyan),
+            var(--green),
+            var(--gold)
+        );
+
+    box-shadow:
+        0 0 20px rgba(255,212,59,.18),
+        0 0 45px rgba(124,77,255,.13);
+
+    animation:logoGlow 5s linear infinite;
+}
+
+.brandLogo:before{
+    content:"";
+    position:absolute;
+    inset:2px;
+    border-radius:11px;
+    background:#08080c;
+}
+
+.brandLogo span{
+    position:relative;
+    z-index:2;
+    font-size:21px;
+    font-weight:1000;
+    background:
+        linear-gradient(
+            135deg,
+            white,
+            var(--gold),
+            var(--pink)
+        );
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+@keyframes logoGlow{
+    to{
+        filter:hue-rotate(360deg);
+    }
+}
+
+.brandName{
+    font-size:20px;
+    font-weight:950;
+    letter-spacing:-1px;
+}
+
+.brandName span{
+    background:
+        linear-gradient(
+            90deg,
+            var(--gold),
+            var(--orange),
+            var(--pink),
+            var(--purple),
+            var(--blue),
+            var(--cyan)
+        );
+    background-size:300%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:rainbowText 8s linear infinite;
+}
+
+@keyframes rainbowText{
+    to{
+        background-position:300% center;
+    }
+}
+
+.search{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:min(430px,38vw);
+    height:44px;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    padding:0 17px;
+
+    border-radius:25px;
+    border:1px solid rgba(255,255,255,.08);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.025)
+        );
+
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.05),
+        0 10px 40px rgba(0,0,0,.15);
+
+    backdrop-filter:blur(20px);
+}
+
+.search span{
+    color:#777783;
+}
+
+.search input{
+    flex:1;
+    min-width:0;
+    border:0;
+    outline:0;
+    color:white;
+    background:transparent;
+    font-size:13px;
+}
+
+.search input::placeholder{
+    color:#70707b;
+}
+
+.headerRight{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.headerButton{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+
+    border:1px solid rgba(255,255,255,.08);
+    color:#ddd;
+    background:rgba(255,255,255,.035);
+
+    cursor:pointer;
+    transition:.25s;
+}
+
+.headerButton:hover{
+    transform:translateY(-2px);
+    border-color:rgba(255,255,255,.2);
+    background:rgba(255,255,255,.09);
+    box-shadow:0 8px 30px rgba(124,77,255,.15);
+}
+
+.profileMini{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    padding:2px;
+
+    cursor:pointer;
+
+    background:
+        conic-gradient(
+            var(--gold),
+            var(--pink),
+            var(--purple),
+            var(--blue),
+            var(--cyan),
+            var(--gold)
+        );
+}
+
+.profileMini div{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    background:#0b0b10;
+    font-weight:900;
+}
+
+/* =========================================================
+   MAIN LAYOUT
+   ========================================================= */
+
+.layout{
+    width:min(1500px,100%);
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:235px minmax(450px,720px) 300px;
+    gap:25px;
+
+    padding:
+        100px
+        25px
+        50px;
+}
+
+/* =========================================================
+   LEFT NAVIGATION
+   ========================================================= */
+
+.left{
+    position:sticky;
+    top:95px;
+    height:max-content;
+}
+
+.nav{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+
+.navButton{
+    height:50px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    padding:0 15px;
+
+    border-radius:15px;
+    border:1px solid transparent;
+
+    color:#9999a5;
+    background:transparent;
+
+    cursor:pointer;
+    transition:.25s;
+
+    font-size:13px;
+    font-weight:700;
+}
+
+.navButton:hover{
+    color:white;
+    background:rgba(255,255,255,.045);
+    border-color:rgba(255,255,255,.05);
+    transform:translateX(3px);
+}
+
+.navButton.active{
+    color:white;
+
+    background:
+        linear-gradient(
+            100deg,
+            rgba(255,212,59,.12),
+            rgba(255,47,163,.07),
+            rgba(124,77,255,.09)
+        );
+
+    border-color:rgba(255,255,255,.08);
+
+    box-shadow:
+        inset 3px 0 var(--gold),
+        0 10px 30px rgba(124,77,255,.06);
+}
+
+.navIcon{
+    width:24px;
+    text-align:center;
+    font-size:19px;
+}
+
+.navLabel{
+    flex:1;
+}
+
+.badge{
+    min-width:19px;
+    height:19px;
+    padding:0 5px;
+    display:grid;
+    place-items:center;
+    border-radius:10px;
+
+    color:white;
+    font-size:9px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--pink),
+            var(--purple)
+        );
+}
+
+.navTitle{
+    margin:25px 14px 8px;
+    color:#555560;
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+}
+
+/* mini wallet */
+
+.wallet{
+    margin-top:20px;
+    padding:18px;
+
+    position:relative;
+    overflow:hidden;
+
+    border-radius:20px;
+    border:1px solid rgba(255,212,59,.12);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,212,59,.09),
+            rgba(124,77,255,.08),
+            rgba(255,47,163,.04)
+        );
+
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.05),
+        0 15px 50px rgba(0,0,0,.18);
+}
+
+.wallet:before{
+    content:"";
+    position:absolute;
+    width:150px;
+    height:150px;
+    right:-80px;
+    top:-80px;
+    border-radius:50%;
+    background:var(--gold);
+    filter:blur(55px);
+    opacity:.14;
+}
+
+.walletSmall{
+    color:#777783;
+    font-size:10px;
+}
+
+.walletBalance{
+    margin:7px 0 12px;
+    font-size:24px;
+    font-weight:950;
+}
+
+.walletBalance span{
+    background:
+        linear-gradient(
+            90deg,
+            var(--gold),
+            var(--orange),
+            var(--pink)
+        );
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.walletBtn{
+    width:100%;
+    border:0;
+    padding:10px;
+    border-radius:11px;
+
+    font-weight:900;
+    font-size:11px;
+
+    color:#100d05;
+    background:
+        linear-gradient(
+            135deg,
+            #fff4ae,
+            var(--gold),
+            var(--orange)
+        );
+
+    cursor:pointer;
+    transition:.25s;
+}
+
+.walletBtn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 25px rgba(255,212,59,.2);
+}
+
+/* =========================================================
+   CENTER
+   ========================================================= */
+
+.center{
+    min-width:0;
+}
+
+.welcome{
+    margin-bottom:20px;
+}
+
+.welcome h1{
+    font-size:30px;
+    line-height:1.1;
+    letter-spacing:-1.5px;
+    font-weight:950;
+}
+
+.welcome h1 span{
+    background:
+        linear-gradient(
+            90deg,
+            white,
+            var(--gold),
+            var(--pink),
+            var(--purple),
+            var(--cyan)
+        );
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.welcome p{
+    margin-top:7px;
+    color:#777783;
+    font-size:12px;
+}
+
+/* =========================================================
+   STORIES
+   ========================================================= */
+
+.storyScroller{
+    display:flex;
+    gap:12px;
+    overflow:auto;
+    padding:4px 2px 18px;
+    scrollbar-width:none;
+}
+
+.storyScroller::-webkit-scrollbar{
+    display:none;
+}
+
+.story{
+    flex:0 0 72px;
+    cursor:pointer;
+    text-align:center;
+}
+
+.storyRing{
+    width:70px;
+    height:70px;
+    padding:2px;
+    border-radius:50%;
+
+    background:
+        conic-gradient(
+            var(--gold),
+            var(--orange),
+            var(--pink),
+            var(--purple),
+            var(--blue),
+            var(--cyan),
+            var(--green),
+            var(--gold)
+        );
+
+    animation:ring 7s linear infinite;
+}
+
+@keyframes ring{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+.storyInner{
+    width:100%;
+    height:100%;
+    border:3px solid #08080c;
+    border-radius:50%;
+
+    display:grid;
+    place-items:center;
+
+    background:
+        radial-gradient(
+            circle at 30% 20%,
+            rgba(255,255,255,.12),
+            transparent 35%
+        ),
+        #111118;
+
+    font-size:24px;
+
+    animation:counterRotate 7s linear infinite;
+}
+
+@keyframes counterRotate{
+    to{
+        transform:rotate(-360deg);
+    }
+}
+
+.storyName{
+    margin-top:6px;
+    color:#878792;
+    font-size:9px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+/* =========================================================
+   CREATE
+   ========================================================= */
+
+.create{
+    padding:16px;
+    margin-bottom:18px;
+
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:21px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.045),
+            rgba(255,255,255,.018)
+        );
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.2),
+        inset 0 1px rgba(255,255,255,.04);
+}
+
+.createTop{
+    display:flex;
+    gap:12px;
+}
+
+.createAvatar{
+    width:43px;
+    height:43px;
+    flex:0 0 43px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-weight:950;
+
+    background:
+        conic-gradient(
+            var(--gold),
+            var(--pink),
+            var(--purple),
+            var(--cyan),
+            var(--gold)
+        );
+}
+
+.createInput{
+    height:43px;
+    flex:1;
+
+    display:flex;
+    align-items:center;
+
+    padding:0 16px;
+
+    border-radius:23px;
+    border:1px solid rgba(255,255,255,.06);
+
+    background:rgba(255,255,255,.035);
+    color:#72727e;
+
+    font-size:12px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.createInput:hover{
+    background:rgba(255,255,255,.06);
+    color:#aaaab4;
+}
+
+.createActions{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:6px;
+    margin-top:13px;
+}
+
+.createAction{
+    height:38px;
+
+    border:0;
+    border-radius:11px;
+
+    color:#8b8b97;
+    background:transparent;
+
+    cursor:pointer;
+    transition:.2s;
+
+    font-size:10px;
+    font-weight:750;
+}
+
+.createAction:hover{
+    color:white;
+    background:rgba(255,255,255,.05);
+}
+
+/* =========================================================
+   FEED CARD
+   ========================================================= */
+
+.post{
+    overflow:hidden;
+    margin-bottom:20px;
+
+    border-radius:23px;
+    border:1px solid rgba(255,255,255,.075);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(16,16,23,.88),
+            rgba(7,7,11,.88)
+        );
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.25),
+        inset 0 1px rgba(255,255,255,.035);
+
+    animation:postEnter .7s ease both;
+}
+
+@keyframes postEnter{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.postHead{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:15px;
+}
+
+.postUserAvatar{
+    width:43px;
+    height:43px;
+    border-radius:50%;
+
+    display:grid;
+    place-items:center;
+
+    font-weight:950;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--gold),
+            var(--orange),
+            var(--pink),
+            var(--purple)
+        );
+
+    box-shadow:
+        0 0 20px rgba(255,47,163,.12);
+}
+
+.userInfo{
+    flex:1;
+}
+
+.userName{
+    font-size:13px;
+    font-weight:850;
+}
+
+.verified{
+    color:#2aa8ff;
+    font-size:12px;
+}
+
+.postTime{
+    margin-top:2px;
+    color:#64646f;
+    font-size:9px;
+}
+
+.more{
+    color:#777783;
+    cursor:pointer;
+    padding:8px;
+}
+
+/* =========================================================
+   HERO MEDIA
+   ========================================================= */
+
+.hero{
+    height:440px;
+    position:relative;
+    overflow:hidden;
+
+    background:
+        radial-gradient(
+            circle at 25% 25%,
+            rgba(255,47,163,.65),
+            transparent 24%
+        ),
+        radial-gradient(
+            circle at 75% 25%,
+            rgba(0,229,255,.48),
+            transparent 22%
+        ),
+        radial-gradient(
+            circle at 50% 80%,
+            rgba(124,77,255,.6),
+            transparent 32%
+        ),
+        linear-gradient(
+            135deg,
+            #090612,
+            #080912,
+            #030306
+        );
+}
+
+.hero:before{
+    content:"";
+    position:absolute;
+    inset:-100px;
+
+    background:
+        conic-gradient(
+            from 0deg,
+            transparent,
+            rgba(255,47,163,.22),
+            transparent 20%,
+            rgba(0,229,255,.22),
+            transparent 40%,
+            rgba(255,212,59,.18),
+            transparent 60%,
+            rgba(0,232,135,.18),
+            transparent 80%,
+            rgba(124,77,255,.22),
+            transparent
+        );
+
+    filter:blur(35px);
+    animation:heroSpin 14s linear infinite;
+}
+
+@keyframes heroSpin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+.hero:after{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background:
+        linear-gradient(
+            transparent 65%,
+            rgba(0,0,0,.85)
+        );
+}
+
+.energy{
+    position:absolute;
+    width:270px;
+    height:270px;
+    border-radius:50%;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    box-shadow:
+        0 0 35px rgba(255,212,59,.2),
+        0 0 100px rgba(124,77,255,.15);
+
+    animation:energyPulse 4s ease-in-out infinite;
+}
+
+.energy:before,
+.energy:after{
+    content:"";
+    position:absolute;
+    inset:18px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.13);
+}
+
+.energy:after{
+    inset:45px;
+    border-color:rgba(255,255,255,.2);
+}
+
+@keyframes energyPulse{
+    0%,100%{
+        transform:translate(-50%,-50%) scale(.9) rotate(0deg);
+        opacity:.55;
+    }
+    50%{
+        transform:translate(-50%,-50%) scale(1.12) rotate(180deg);
+        opacity:1;
+    }
+}
+
+.heroContent{
+    position:absolute;
+    inset:0;
+    z-index:3;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+
+    text-align:center;
+}
+
+.heroLogo{
+    width:82px;
+    height:82px;
+    border-radius:25px;
+
+    display:grid;
+    place-items:center;
+
+    background:
+        conic-gradient(
+            var(--gold),
+            var(--orange),
+            var(--pink),
+            var(--purple),
+            var(--blue),
+            var(--cyan),
+            var(--green),
+            var(--gold)
+        );
+
+    box-shadow:
+        0 0 35px rgba(255,212,59,.2),
+        0 0 80px rgba(255,47,163,.15);
+
+    animation:heroLogo 8s linear infinite;
+}
+
+.heroLogo span{
+    width:74px;
+    height:74px;
+    border-radius:22px;
+
+    display:grid;
+    place-items:center;
+
+    background:#07070c;
+
+    font-size:37px;
+    font-weight:1000;
+
+    color:white;
+}
+
+@keyframes heroLogo{
+    to{
+        filter:hue-rotate(360deg);
+        transform:rotate(360deg);
+    }
+}
+
+.heroTitle{
+    margin-top:23px;
+
+    font-size:39px;
+    line-height:1;
+    font-weight:1000;
+    letter-spacing:-2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #fff,
+            var(--gold),
+            var(--pink),
+            var(--purple),
+            var(--blue),
+            var(--cyan),
+            #fff
+        );
+
+    background-size:400%;
+
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+
+    animation:rainbowTitle 7s linear infinite;
+}
+
+@keyframes rainbowTitle{
+    to{
+        background-position:400% center;
+    }
+}
+
+.heroSub{
+    margin-top:11px;
+    color:#d4d4dd;
+    font-size:11px;
+}
+
+.heroButton{
+    margin-top:20px;
+
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:25px;
+
+    padding:11px 20px;
+
+    color:white;
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+    cursor:pointer;
+    font-weight:850;
+    font-size:11px;
+
+    transition:.25s;
+}
+
+.heroButton:hover{
+    transform:translateY(-3px) scale(1.03);
+    background:rgba(255,255,255,.14);
+    box-shadow:
+        0 12px 40px rgba(124,77,255,.2);
+}
+
+/* post body */
+
+.postText{
+    padding:14px 15px 4px;
+    color:#dedee6;
+    font-size:12px;
+    line-height:1.6;
+}
+
+.stats{
+    display:flex;
+    justify-content:space-between;
+    padding:11px 15px;
+    color:#62626d;
+    font-size:9px;
+}
+
+.actions{
+    display:flex;
+    border-top:1px solid rgba(255,255,255,.055);
+    padding:5px;
+}
+
+.action{
+    flex:1;
+    height:40px;
+
+    border:0;
+    border-radius:11px;
+
+    background:transparent;
+    color:#888893;
+
+    cursor:pointer;
+
+    font-size:10px;
+    font-weight:750;
+
+    transition:.2s;
+}
+
+.action:hover{
+    color:white;
+    background:rgba(255,255,255,.045);
+}
+
+.action.liked{
+    color:var(--pink);
+}
+
+/* second colorful media */
+
+.musicCard{
+    height:260px;
+    position:relative;
+    overflow:hidden;
+
+    background:
+        radial-gradient(
+            circle at 20% 50%,
+            rgba(0,232,135,.65),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 80% 30%,
+            rgba(0,229,255,.55),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 55% 80%,
+            rgba(124,77,255,.6),
+            transparent 30%
+        ),
+        #050910;
+}
+
+.musicWave{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+
+    opacity:.55;
+}
+
+.musicWave i{
+    display:block;
+    width:4px;
+    height:40px;
+    border-radius:5px;
+
+    background:
+        linear-gradient(
+            to top,
+            var(--green),
+            var(--cyan),
+            var(--purple),
+            var(--pink)
+        );
+
+    animation:wave 1s ease-in-out infinite alternate;
+}
+
+.musicWave i:nth-child(2n){
+    animation-delay:.2s;
+}
+
+.musicWave i:nth-child(3n){
+    animation-delay:.4s;
+}
+
+.musicWave i:nth-child(4n){
+    animation-delay:.6s;
+}
+
+@keyframes wave{
+    to{
+        height:150px;
+    }
+}
+
+.musicContent{
+    position:absolute;
+    inset:0;
+    z-index:2;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+}
+
+.musicDisc{
+    width:76px;
+    height:76px;
+    border-radius:50%;
+
+    display:grid;
+    place-items:center;
+
+    background:
+        conic-gradient(
+            var(--gold),
+            var(--pink),
+            var(--purple),
+            var(--blue),
+            var(--cyan),
+            var(--gold)
+        );
+
+    box-shadow:
+        0 0 45px rgba(0,229,255,.25);
+
+    animation:disc 6s linear infinite;
+}
+
+.musicDisc div{
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:#07070b;
+}
+
+@keyframes disc{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+.musicTitle{
+    margin-top:13px;
+    font-size:20px;
+    font-weight:950;
+}
+
+/* =========================================================
+   RIGHT PANEL
+   ========================================================= */
+
+.right{
+    position:sticky;
+    top:95px;
+    height:max-content;
+}
+
+.panel{
+    padding:17px;
+    margin-bottom:17px;
+
+    border-radius:21px;
+    border:1px solid rgba(255,255,255,.075);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(18,18,25,.8),
+            rgba(8,8,12,.76)
+        );
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.18);
+}
+
+.panelTitle{
+    margin-bottom:15px;
+    font-size:13px;
+    font-weight:900;
+}
+
+.trend{
+    display:flex;
+    gap:10px;
+    padding:12px 0;
+    border-bottom:1px solid rgba(255,255,255,.05);
+    cursor:pointer;
+}
+
+.trend:last-child{
+    border:0;
+}
+
+.trendNumber{
+    width:22px;
+    color:#4d4d57;
+    font-size:9px;
+    font-weight:900;
+}
+
+.trendText{
+    flex:1;
+}
+
+.trendName{
+    font-size:11px;
+    font-weight:850;
+}
+
+.trendMeta{
+    margin-top:3px;
+    color:#62626d;
+    font-size:8px;
+}
+
+.creator{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin-bottom:13px;
+}
+
+.creatorAvatar{
+    width:39px;
+    height:39px;
+    flex:0 0 39px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    font-weight:900;
+
+    background:
+        conic-gradient(
+            var(--gold),
+            var(--pink),
+            var(--purple),
+            var(--cyan),
+            var(--gold)
+        );
+}
+
+.creatorInfo{
+    flex:1;
+    min-width:0;
+}
+
+.creatorInfo strong{
+    display:block;
+    font-size:10px;
+}
+
+.creatorInfo small{
+    display:block;
+    margin-top:2px;
+    color:#64646f;
+    font-size:8px;
+}
+
+.follow{
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:9px;
+
+    padding:7px 9px;
+
+    color:white;
+    background:rgba(255,255,255,.04);
+
+    cursor:pointer;
+
+    font-size:8px;
+    font-weight:850;
+}
+
+.follow:hover{
+    background:white;
+    color:#09090c;
+}
+
+/* rainbow panel */
+
+.colorPanel{
+    overflow:hidden;
+    position:relative;
+}
+
+.colorPanel:before{
+    content:"";
+    position:absolute;
+    inset:-80px;
+
+    background:
+        conic-gradient(
+            var(--gold),
+            var(--pink),
+            var(--purple),
+            var(--blue),
+            var(--cyan),
+            var(--green),
+            var(--gold)
+        );
+
+    filter:blur(60px);
+    opacity:.09;
+
+    animation:colorRotate 12s linear infinite;
+}
+
+@keyframes colorRotate{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+.colorPanelContent{
+    position:relative;
+}
+
+.colorText{
+    color:#858590;
+    font-size:10px;
+    line-height:1.7;
+}
+
+/* =========================================================
+   SHORTS OVERLAY
+   ========================================================= */
+
+.overlay{
+    position:fixed;
+    inset:0;
+
+    display:none;
+    align-items:center;
+    justify-content:center;
+
+    z-index:3000;
+
+    background:rgba(0,0,0,.84);
+
+    backdrop-filter:blur(25px);
+}
+
+.overlay.show{
+    display:flex;
+    animation:overlayIn .3s ease;
+}
+
+@keyframes overlayIn{
+    from{opacity:0}
+    to{opacity:1}
+}
+
+.shorts{
+    width:min(430px,94vw);
+    height:min(760px,90vh);
+
+    position:relative;
+    overflow:hidden;
+
+    border-radius:30px;
+    border:1px solid rgba(255,255,255,.16);
+
+    background:
+        radial-gradient(
+            circle at 30% 20%,
+            rgba(255,47,163,.65),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 70% 70%,
+            rgba(0,229,255,.5),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 40% 80%,
+            rgba(124,77,255,.65),
+            transparent 35%
+        ),
+        #050509;
+
+    box-shadow:
+        0 0 100px rgba(124,77,255,.25);
+}
+
+.shorts:before{
+    content:"";
+    position:absolute;
+    inset:-50%;
+
+    background:
+        conic-gradient(
+            transparent,
+            rgba(255,47,163,.3),
+            transparent,
+            rgba(0,229,255,.25),
+            transparent,
+            rgba(255,212,59,.2),
+            transparent
+        );
+
+    animation:shortSpin 12s linear infinite;
+}
+
+@keyframes shortSpin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+.close{
+    position:absolute;
+    z-index:5;
+    right:15px;
+    top:15px;
+
+    width:39px;
+    height:39px;
+
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.16);
+
+    color:white;
+    background:rgba(0,0,0,.35);
+
+    cursor:pointer;
+    font-size:20px;
+}
+
+.shortsCenter{
+    position:absolute;
+    inset:0;
+    z-index:3;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+.shortsCenter h2{
+    font-size:42px;
+    font-weight:1000;
+    letter-spacing:-2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            white,
+            var(--gold),
+            var(--pink),
+            var(--purple),
+            var(--cyan),
+            white
+        );
+
+    background-size:400%;
+
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+
+    animation:rainbowTitle 5s linear infinite;
+}
+
+.shortsCenter p{
+    margin-top:10px;
+    color:#ddd;
+    font-size:10px;
+}
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:25px;
+    z-index:5000;
+
+    transform:
+        translate(-50%,120px);
+
+    padding:12px 19px;
+
+    border-radius:30px;
+    border:1px solid rgba(255,255,255,.12);
+
+    color:white;
+    background:
+        rgba(15,15,22,.88);
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:
+        0 15px 50px rgba(0,0,0,.4);
+
+    font-size:11px;
+
+    opacity:0;
+    transition:.35s;
+}
+
+.toast.show{
+    opacity:1;
+    transform:
+        translate(-50%,0);
+}
+
+/* =========================================================
+   MOBILE NAV
+   ========================================================= */
+
+.mobileNav{
+    display:none;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media(max-width:1150px){
+
+    .layout{
+        grid-template-columns:210px minmax(400px,1fr);
+    }
+
+    .right{
+        display:none;
+    }
+}
+
+@media(max-width:760px){
+
+    .header{
+        height:63px;
+        padding:0 12px;
+    }
+
+    .brandName{
+        display:none;
+    }
+
+    .search{
+        width:45%;
+        height:38px;
+    }
+
+    .headerButton:nth-child(2){
+        display:none;
+    }
+
+    .layout{
+        display:block;
+        padding:
+            84px
+            9px
+            90px;
+    }
+
+    .left{
+        display:none;
+    }
+
+    .welcome h1{
+        font-size:25px;
+    }
+
+    .hero{
+        height:390px;
+    }
+
+    .heroTitle{
+        font-size:32px;
+    }
+
+    .createActions{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .mobileNav{
+        position:fixed;
+        display:flex;
+
+        left:8px;
+        right:8px;
+        bottom:8px;
+
+        height:65px;
+
+        z-index:2000;
+
+        align-items:center;
+        justify-content:space-around;
+
+        border-radius:22px;
+        border:1px solid rgba(255,255,255,.1);
+
+        background:
+            rgba(10,10,15,.88);
+
+        backdrop-filter:blur(25px);
+
+        box-shadow:
+            0 20px 60px rgba(0,0,0,.55);
+    }
+
+    .mobileItem{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:3px;
+
+        color:#777783;
+
+        font-size:8px;
+        cursor:pointer;
+    }
+
+    .mobileItem span{
+        font-size:18px;
+    }
+
+    .mobileItem.active{
+        color:var(--gold);
+    }
+
+    .mobileCreate{
+        width:46px;
+        height:46px;
+
+        display:grid;
+        place-items:center;
+
+        border-radius:15px;
+
+        color:#100d05;
+        background:
+            linear-gradient(
+                135deg,
+                #fff5b0,
+                var(--gold),
+                var(--orange)
+            );
+
+        box-shadow:
+            0 0 25px rgba(255,212,59,.25);
+
+        font-size:24px;
+    }
+}
+
+@media(max-width:420px){
+
+    .headerRight .headerButton{
+        width:36px;
+        height:36px;
+    }
+
+    .profileMini{
+        width:36px;
+        height:36px;
+    }
+
+    .brandLogo{
+        width:38px;
+        height:38px;
+    }
+
+    .search{
+        width:43%;
+    }
+
+    .hero{
+        height:350px;
+    }
+
+    .heroTitle{
+        font-size:28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =======================================================
+     DIGITAL UNIVERSE
+     ======================================================= -->
+
+<div id="universe">
+
+    <div class="stars"></div>
+
+    <div class="aurora a1"></div>
+    <div class="aurora a2"></div>
+    <div class="aurora a3"></div>
+
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+    <div class="orb o4"></div>
+
+    <div class="smoke s1"></div>
+    <div class="smoke s2"></div>
+    <div class="smoke s3"></div>
+
+</div>
+
+
+<!-- =======================================================
+     HEADER
+     ======================================================= -->
+
+<header class="header">
+
+    <div class="brand" onclick="goHome()">
+
+        <div class="brandLogo">
+            <span>B</span>
+        </div>
+
+        <div class="brandName">
+            BILLIONS <span>LIFE</span>
+        </div>
+
+    </div>
+
+
+    <div class="search">
+
+        <span>⌕</span>
+
+        <input
+            type="text"
+            placeholder="Rechercher dans Billions Life..."
+            oninput="searchPlatform(this.value)"
+        >
+
+    </div>
+
+
+    <div class="headerRight">
+
+        <button
+            class="headerButton"
+            onclick="toast('Notifications — bientôt disponibles 🔔')">
+            ♧
+        </button>
+
+        <button
+            class="headerButton"
+            onclick="toast('Créer une publication ✦')">
+            ＋
+        </button>
+
+        <div
+            class="profileMini"
+            onclick="toast('Ton profil Billions Life')">
+
+            <div>B</div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =======================================================
+     MAIN
+     ======================================================= -->
+
+<div class="layout">
+
+
+    <!-- ===================================================
+         LEFT
+         =================================================== -->
+
+    <aside class="left">
+
+        <nav class="nav">
+
+            <div
+                class="navButton active"
+                onclick="activate(this,'Accueil')">
+
+                <div class="navIcon">⌂</div>
+                <div class="navLabel">Accueil</div>
+
+            </div>
+
+
+            <div
+                class="navButton"
+                onclick="openShorts()">
+
+                <div class="navIcon">▶</div>
+                <div class="navLabel">Shorts</div>
+
+            </div>
+
+
+            <div
+                class="navButton"
+                onclick="activate(this,'Explorer')">
+
+                <div class="navIcon">◉</div>
+                <div class="navLabel">Explorer</div>
+
+            </div>
+
+
+            <div
+                class="navButton"
+                onclick="activate(this,'Musique')">
+
+                <div class="navIcon">♫</div>
+                <div class="navLabel">Musique</div>
+
+            </div>
+
+
+            <div
+                class="navButton"
+                onclick="activate(this,'Communautés')">
+
+                <div class="navIcon">♧</div>
+                <div class="navLabel">Communautés</div>
+
+            </div>
+
+
+            <div
+                class="navButton"
+                onclick="activate(this,'Messages')">
+
+                <div class="navIcon">✉</div>
+                <div class="navLabel">Messages</div>
+                <div class="badge">3</div>
+
+            </div>
+
+
+            <div class="navTitle">
+                TON UNIVERS
+            </div>
+
+
+            <div
+                class="navButton"
+                onclick="activate(this,'Wallet')">
+
+                <div class="navIcon">◇</div>
+                <div class="navLabel">Wallet</div>
+
+            </div>
+
+
+            <div
+                class="navButton"
+                onclick="activate(this,'Studio')">
+
+                <div class="navIcon">✦</div>
+                <div class="navLabel">Studio créateur</div>
+
+            </div>
+
+
+            <div
+                class="navButton"
+                onclick="activate(this,'Profil')">
+
+                <div class="navIcon">●</div>
+                <div class="navLabel">Mon profil</div>
+
+            </div>
+
+        </nav>
+
+
+        <div class="wallet">
+
+            <div class="walletSmall">
+                SOLDE BILLIONS
+            </div>
+
+            <div class="walletBalance">
+                <span>0</span> BL
+            </div>
+
+            <button
+                class="walletBtn"
+                onclick="activate(null,'Wallet')">
+
+                OUVRIR MON WALLET
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ===================================================
+         CENTER
+         =================================================== -->
+
+    <main class="center">
+
+
+        <section class="welcome">
+
+            <h1>
+                Ton univers,
+                <span>sans limites.</span>
+            </h1>
+
+            <p>
+                Découvre ce que le monde crée aujourd'hui.
+            </p>
+
+        </section>
+
+
+        <!-- STORIES -->
+
+        <div class="storyScroller">
+
+            <div
+                class="story"
+                onclick="toast('Créer ta première Story ✦')">
+
+                <div class="storyRing">
+
+                    <div class="storyInner">
+                        ＋
+                    </div>
+
+                </div>
+
+                <div class="storyName">
+                    Ta story
+                </div>
+
+            </div>
+
+
+            <div class="story">
+
+                <div class="storyRing">
+
+                    <div class="storyInner">
+                        🔥
+                    </div>
+
+                </div>
+
+                <div class="storyName">
+                    Trending
+                </div>
+
+            </div>
+
+
+            <div class="story">
+
+                <div class="storyRing">
+
+                    <div class="storyInner">
+                        🎵
+                    </div>
+
+                </div>
+
+                <div class="storyName">
+                    Music
+                </div>
+
+            </div>
+
+
+            <div class="story">
+
+                <div class="storyRing">
+
+                    <div class="storyInner">
+                        🎬
+                    </div>
+
+                </div>
+
+                <div class="storyName">
+                    Movies
+                </div>
+
+            </div>
+
+
+            <div class="story">
+
+                <div class="storyRing">
+
+                    <div class="storyInner">
+                        🎮
+                    </div>
+
+                </div>
+
+                <div class="storyName">
+                    Gaming
+                </div>
+
+            </div>
+
+
+            <div class="story">
+
+                <div class="storyRing">
+
+                    <div class="storyInner">
+                        🌍
+                    </div>
+
+                </div>
+
+                <div class="storyName">
+                    World
+                </div>
+
+            </div>
+
+
+            <div class="story">
+
+                <div class="storyRing">
+
+                    <div class="storyInner">
+                        💎
+                    </div>
+
+                </div>
+
+                <div class="storyName">
+                    Premium
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CREATE -->
+
+        <section class="create">
+
+            <div class="createTop">
+
+                <div class="createAvatar">
+                    B
+                </div>
+
+                <div
+                    class="createInput"
+                    onclick="toast('Éditeur de contenu — prochaine étape 🚀')">
+
+                    Qu'est-ce que tu veux partager avec le monde ?
+
+                </div>
+
+            </div>
+
+
+            <div class="createActions">
+
+                <button
+                    class="createAction"
+                    onclick="toast('🎬 Création vidéo')">
+                    🎬 Vidéo
+                </button>
+
+                <button
+                    class="createAction"
+                    onclick="toast('📸 Création photo')">
+                    📸 Photo
+                </button>
+
+                <button
+                    class="createAction"
+                    onclick="toast('♫ Ajout de musique')">
+                    ♫ Musique
+                </button>
+
+                <button
+                    class="createAction"
+                    onclick="toast('🔴 Lancement du Live')">
+                    🔴 Live
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             POST BILLIONS LIFE
+             ================================================= -->
+
+        <article class="post">
+
+            <div class="postHead">
+
+                <div class="postUserAvatar">
+                    B
+                </div>
+
+                <div class="userInfo">
+
+                    <div class="userName">
+                        Billions Life
+                        <span class="verified">✓</span>
+                    </div>
+
+                    <div class="postTime">
+                        Officiel · Maintenant · 🌍
+                    </div>
+
+                </div>
+
+                <div
+                    class="more"
+                    onclick="toast('Options de publication')">
+                    •••
+                </div>
+
+            </div>
+
+
+            <div class="postText">
+
+                Bienvenue dans un nouvel univers numérique.
+                Ici, vidéo, musique, communauté, création et
+                découverte se rencontrent. 🚀
+
+            </div>
+
+
+            <div
+                class="hero"
+                onclick="openShorts()">
+
+                <div class="energy"></div>
+
+
+                <div class="heroContent">
+
+                    <div class="heroLogo">
+                        <span>B</span>
+                    </div>
+
+                    <div class="heroTitle">
+                        BILLIONS LIFE
+                    </div>
+
+                    <div class="heroSub">
+                        Tout ton monde. Une seule plateforme.
+                    </div>
+
+                    <button class="heroButton">
+                        ▶ Découvrir l'univers
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="stats">
+
+                <span>
+                    ♥ 12,8 K
+                </span>
+
+                <span>
+                    1,4 K commentaires · 326 partages
+                </span>
+
+            </div>
+
+
+            <div class="actions">
+
+                <button
+                    class="action"
+                    onclick="like(this)">
+                    ♡ J'aime
+                </button>
+
+                <button
+                    class="action"
+                    onclick="toast('Commentaires — bientôt disponibles')">
+                    ◯ Commenter
+                </button>
+
+                <button
+                    class="action"
+                    onclick="toast('Publication partagée 🚀')">
+                    ↗ Partager
+                </button>
+
+                <button
+                    class="action"
+                    onclick="toast('Publication enregistrée 🔖')">
+                    ♧
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <!-- =================================================
+             MUSIC POST
+             ================================================= -->
+
+        <article class="post">
+
+            <div class="postHead">
+
+                <div
+                    class="postUserAvatar"
+                    style="
+                    background:
+                    linear-gradient(
+                    135deg,
+                    #00e887,
+                    #00e5ff,
+                    #248bff
+                    );
+                    ">
+
+                    M
+
+                </div>
+
+                <div class="userInfo">
+
+                    <div class="userName">
+                        Billions Music
+                        <span class="verified">✓</span>
+                    </div>
+
+                    <div class="postTime">
+                        Il y a 8 minutes · ♫
+                    </div>
+
+                </div>
+
+                <div class="more">
+                    •••
+                </div>
+
+            </div>
+
+
+            <div class="postText">
+
+                Une nouvelle génération de musique arrive.
+                Écoute, découvre et partage tes artistes préférés. 🎧
+
+            </div>
+
+
+            <div class="musicCard">
+
+                <div class="musicWave">
+
+                    <i></i><i></i><i></i><i></i><i></i>
+                    <i></i><i></i><i></i><i></i><i></i>
+                    <i></i><i></i><i></i><i></i><i></i>
+                    <i></i><i></i><i></i><i></i><i></i>
+                    <i></i><i></i><i></i><i></i><i></i>
+
+                </div>
+
+
+                <div class="musicContent">
+
+                    <div class="musicDisc">
+                        <div></div>
+                    </div>
+
+                    <div class="musicTitle">
+                        BILLIONS MUSIC
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="stats">
+
+                <span>
+                    ♥ 8,4 K
+                </span>
+
+                <span>
+                    742 commentaires
+                </span>
+
+            </div>
+
+
+            <div class="actions">
+
+                <button
+                    class="action"
+                    onclick="like(this)">
+                    ♡ J'aime
+                </button>
+
+                <button
+                    class="action"
+                    onclick="toast('Lecteur musical — prochaine étape 🎵')">
+                    ▶ Écouter
+                </button>
+
+                <button
+                    class="action"
+                    onclick="toast('Musique partagée')">
+                    ↗ Partager
+                </button>
+
+            </div>
+
+        </article>
+
+    </main>
+
+
+    <!-- ===================================================
+         RIGHT
+         =================================================== -->
+
+    <aside class="right">
+
+
+        <section class="panel">
+
+            <div class="panelTitle">
+                🔥 Tendances maintenant
+            </div>
+
+
+            <div class="trend">
+
+                <div class="trendNumber">
+                    01
+                </div>
+
+                <div class="trendText">
+
+                    <div class="trendName">
+                        #BillionsLife
+                    </div>
+
+                    <div class="trendMeta">
+                        2,8 M publications
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="trend">
+
+                <div class="trendNumber">
+                    02
+                </div>
+
+                <div class="trendText">
+
+                    <div class="trendName">
+                        #NgoluChallenge
+                    </div>
+
+                    <div class="trendMeta">
+                        842 K publications
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="trend">
+
+                <div class="trendNumber">
+                    03
+                </div>
+
+                <div class="trendText">
+
+                    <div class="trendName">
+                        #Kinshasa
+                    </div>
+
+                    <div class="trendMeta">
+                        520 K publications
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="trend">
+
+                <div class="trendNumber">
+                    04
+                </div>
+
+                <div class="trendText">
+
+                    <div class="trendName">
+                        #Music
+                    </div>
+
+                    <div class="trendMeta">
+                        419 K publications
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="panel">
+
+            <div class="panelTitle">
+                ✦ Créateurs à découvrir
+            </div>
+
+
+            <div class="creator">
+
+                <div class="creatorAvatar">
+                    A
+                </div>
+
+                <div class="creatorInfo">
+
+                    <strong>
+                        Artist World
+                    </strong>
+
+                    <small>
+                        428 K abonnés
+                    </small>
+
+                </div>
+
+                <button
+                    class="follow"
+                    onclick="follow(this)">
+                    Suivre
+                </button>
+
+            </div>
+
+
+            <div class="creator">
+
+                <div
+                    class="creatorAvatar"
+                    style="
+                    background:
+                    linear-gradient(
+                    135deg,
+                    #00e887,
+                    #00e5ff
+                    );
+                    ">
+
+                    M
+
+                </div>
+
+                <div class="creatorInfo">
+
+                    <strong>
+                        Music Congo
+                    </strong>
+
+                    <small>
+                        215 K abonnés
+                    </small>
+
+                </div>
+
+                <button
+                    class="follow"
+                    onclick="follow(this)">
+                    Suivre
+                </button>
+
+            </div>
+
+
+            <div class="creator">
+
+                <div
+                    class="creatorAvatar"
+                    style="
+                    background:
+                    linear-gradient(
+                    135deg,
+                    #ff405d,
+                    #ff7b22,
+                    #ffd43b
+                    );
+                    ">
+
+                    C
+
+                </div>
+
+                <div class="creatorInfo">
+
+                    <strong>
+                        Creator House
+                    </strong>
+
+                    <small>
+                        182 K abonnés
+                    </small>
+
+                </div>
+
+                <button
+                    class="follow"
+                    onclick="follow(this)">
+                    Suivre
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <section class="panel colorPanel">
+
+            <div class="colorPanelContent">
+
+                <div class="panelTitle">
+                    🌈 L'univers Billions
+                </div>
+
+                <div class="colorText">
+
+                    Une plateforme pensée pour réunir
+                    les expériences sociales modernes :
+                    vidéos, photos, musique, communautés,
+                    création, découverte et communication.
+
+                    <br><br>
+
+                    Une identité unique.
+                    Un univers sans frontières.
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </aside>
+
+</div>
+
+
+<!-- =======================================================
+     MOBILE NAV
+     ======================================================= -->
+
+<nav class="mobileNav">
+
+    <div
+        class="mobileItem active"
+        onclick="goHome()">
+
+        <span>⌂</span>
+        Accueil
+
+    </div>
+
+
+    <div
+        class="mobileItem"
+        onclick="openShorts()">
+
+        <span>▶</span>
+        Shorts
+
+    </div>
+
+
+    <div
+        class="mobileCreate"
+        onclick="toast('Créer du contenu ✦')">
+
+        ＋
+
+    </div>
+
+
+    <div
+        class="mobileItem"
+        onclick="activate(null,'Messages')">
+
+        <span>✉</span>
+        Messages
+
+    </div>
+
+
+    <div
+        class="mobileItem"
+        onclick="activate(null,'Profil')">
+
+        <span>●</span>
+        Profil
+
+    </div>
+
+</nav>
+
+
+<!-- =======================================================
+     SHORTS
+     ======================================================= -->
+
+<div
+    class="overlay"
+    id="shortsOverlay"
+    onclick="closeShorts(event)">
+
+    <div
+        class="shorts"
+        onclick="event.stopPropagation()">
+
+        <button
+            class="close"
+            onclick="closeShorts()">
+            ×
+        </button>
+
+
+        <div class="shortsCenter">
+
+            <h2>
+                BILLIONS<br>
+                SHORTS
+            </h2>
+
+            <p>
+                L'expérience vidéo immersive arrive.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div
+    class="toast"
+    id="toast">
+</div>
+
+
+<script>
+
+/* =========================================================
+   BILLIONS LIFE ENGINE — UI V1
+   ========================================================= */
+
+let toastTimer;
+
+
+/* TOAST */
+
+function toast(message){
+
+    const element =
+        document.getElementById("toast");
+
+    element.textContent = message;
+
+    element.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(()=>{
+        element.classList.remove("show");
+    },2400);
+}
+
+
+/* NAVIGATION */
+
+function activate(element,name){
+
+    document
+        .querySelectorAll(".navButton")
+        .forEach(item=>{
+            item.classList.remove("active");
+        });
+
+    if(element){
+        element.classList.add("active");
+    }
+
+    toast(name + " — module Billions Life");
+}
+
+
+function goHome(){
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+    toast("Bienvenue dans Billions Life ✨");
+}
+
+
+/* SHORTS */
+
+function openShorts(){
+
+    document
+        .getElementById("shortsOverlay")
+        .classList.add("show");
+
+    document.body.style.overflow="hidden";
+}
+
+
+function closeShorts(event){
+
+    if(event && event.target.id!=="shortsOverlay"){
+        return;
+    }
+
+    document
+        .getElementById("shortsOverlay")
+        .classList.remove("show");
+
+    document.body.style.overflow="";
+}
+
+
+/* LIKE */
+
+function like(button){
+
+    button.classList.toggle("liked");
+
+    if(button.classList.contains("liked")){
+
+        button.textContent="♥ J'aime";
+
+        toast("J'aime ajouté ❤️");
+
+    }else{
+
+        button.textContent="♡ J'aime";
+
+    }
+}
+
+
+/* FOLLOW */
+
+function follow(button){
+
+    if(button.textContent.trim()==="Suivre"){
+
+        button.textContent="Suivi ✓";
+
+        button.style.background="rgba(255,255,255,.12)";
+
+        toast("Tu suis maintenant ce créateur ✦");
+
+    }else{
+
+        button.textContent="Suivre";
+
+        button.style.background="rgba(255,255,255,.04)";
+
+    }
+}
+
+
+/* SEARCH */
+
+function searchPlatform(value){
+
+    if(value.trim().length>=2){
+
+        console.log(
+            "Billions Life Search:",
+            value
+        );
+
+    }
+}
+
+
+/* ESC */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key==="Escape"){
+            closeShorts();
+        }
+
+    }
+);
+
+
+/* MOUSE LIGHT RESPONSE */
+
+document.addEventListener(
+    "mousemove",
+    function(event){
+
+        const x =
+            event.clientX /
+            window.innerWidth -
+            .5;
+
+        const y =
+            event.clientY /
+            window.innerHeight -
+            .5;
+
+        document
+            .querySelectorAll(".orb")
+            .forEach((orb,index)=>{
+
+                const amount =
+                    (index+1)*12;
+
+                orb.style.transform =
+                    `translate(
+                        ${x*amount}px,
+                        ${y*amount}px
+                    )`;
+
+            });
+
+    }
+);
+
+
+/* TOUCH PARALLAX */
+
+document.addEventListener(
+    "touchmove",
+    function(){
+
+        document
+            .querySelectorAll(".aurora")
+            .forEach((item,index)=>{
+
+                item.style.opacity =
+                    .10 +
+                    index*.015;
+
+            });
+
+    },
+    {passive:true}
+);
+
+
+/* START */
+
+setTimeout(()=>{
+
+    toast(
+        "Bienvenue dans l'univers Billions Life ✨"
+    );
+
+},900);
+
+</script>
+
+</body>
+</html>
